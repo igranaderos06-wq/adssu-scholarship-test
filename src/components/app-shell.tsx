@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import {
-  FileText,
   GraduationCap,
   LayoutDashboard,
   LogOut,
@@ -16,12 +15,11 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { currentUserQuery } from "@/lib/queries";
 
-type NavItem = { to: "/dashboard" | "/scholarships" | "/applications" | "/profile" | "/admin"; label: string; icon: LucideIcon };
+type NavItem = { to: "/dashboard" | "/scholarships" | "/profile" | "/admin"; label: string; icon: LucideIcon };
 
 const STUDENT_NAV: NavItem[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/scholarships", label: "Scholarships", icon: GraduationCap },
-  { to: "/applications", label: "Applications", icon: FileText },
   { to: "/profile", label: "Profile", icon: UserRound },
 ];
 

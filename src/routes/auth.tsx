@@ -17,8 +17,8 @@ type Mode = "login" | "signup";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
-  validateSearch: (search: Record<string, unknown>): { mode?: Mode } => ({
-    mode: search.mode === "signup" ? "signup" : search.mode === "login" ? "login" : undefined,
+  validateSearch: (search: Record<string, unknown>): { mode?: Mode | undefined } => ({
+    mode: search["mode"] === "signup" ? "signup" : search["mode"] === "login" ? "login" : undefined,
   }),
   beforeLoad: async () => {
     const { data } = await supabase.auth.getSession();
@@ -66,12 +66,12 @@ export const signupSchema = z
   })
   .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Passwords do not match" });
 
-type Errors = Record<string, string | undefined>;
+type Errors = Partial<Record<"email" | "password" | "fullName" | "studentId" | "confirm" | "consent", string>>;
 
 function zodErrors(err: z.ZodError): Errors {
   const out: Errors = {};
   for (const issue of err.issues) {
-    const key = String(issue.path[0]);
+    const key = String(issue.path[0]) as keyof Errors;
     if (!out[key]) out[key] = issue.message;
   }
   return out;
@@ -165,7 +165,7 @@ function AuthPage() {
   );
 }
 
-function FieldError({ msg }: { msg?: string }) {
+function FieldError({ msg }: { msg?: string | undefined }) {
   if (!msg) return null;
   return <p className="text-xs font-medium text-destructive">{msg}</p>;
 }
