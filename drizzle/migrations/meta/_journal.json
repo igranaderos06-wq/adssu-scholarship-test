@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794541148708,
+      "tag": "0000_core_schema_profiles_roles_scholarships",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794541321295,
+      "tag": "0001_applications_documents_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794541348891,
+      "tag": "0002_is_eligible_self_only",
+      "breakpoints": true
+    }
+  ]
+}
