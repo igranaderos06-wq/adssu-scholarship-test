@@ -157,3 +157,14 @@ export const STATUS_LABEL: Record<EligibilityStatus, string> = {
 };
 
 export const STATUS_ORDER: Record<EligibilityStatus, number> = { eligible: 0, almost: 1, not_eligible: 2 };
+
+/** Database rows store numeric GWA values as strings; normalize before matching. */
+export function matchScholarship(
+  profile: (Omit<MatchProfile, "gwa"> & { gwa: number | string | null }) | null,
+  scholarship: Omit<MatchRules, "min_gwa"> & { min_gwa: number | string | null },
+): EligibilityResult {
+  return evaluateEligibility(
+    profile ? { ...profile, gwa: profile.gwa == null ? null : Number(profile.gwa) } : null,
+    { ...scholarship, min_gwa: scholarship.min_gwa == null ? null : Number(scholarship.min_gwa) },
+  );
+}

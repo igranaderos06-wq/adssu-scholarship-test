@@ -67,3 +67,22 @@ export const CATEGORY_SHORT: Record<CategoryKey, string> = {
 export function peso(n: number): string {
   return `₱${n.toLocaleString("en-PH")}`;
 }
+
+/** Formats a date or "YYYY-MM-DD" string for display in the Philippines. */
+export function formatDate(value: string | Date, withTime = false): string {
+  const d = typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00`) : new Date(value);
+  return d.toLocaleDateString("en-PH", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    ...(withTime ? { hour: "numeric", minute: "2-digit" } : {}),
+  });
+}
+
+/** Today's date as "YYYY-MM-DD" in the student's local time. */
+export function todayISO(now = new Date()): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}

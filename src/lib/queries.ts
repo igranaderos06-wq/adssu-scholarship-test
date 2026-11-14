@@ -10,6 +10,9 @@ export type Application = Tables<"applications">;
 export type ApplicationDocument = Tables<"application_documents">;
 export type StatusHistory = Tables<"application_status_history">;
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const isUuid = (v: string) => UUID_RE.test(v);
+
 export const currentUserQuery = queryOptions({
   queryKey: ["current-user"],
   queryFn: async () => {
@@ -49,6 +52,7 @@ export const scholarshipQuery = (id: string) =>
   queryOptions({
     queryKey: ["scholarship", id],
     queryFn: async () => {
+      if (!isUuid(id)) return null;
       const { data, error } = await supabase.from("scholarships").select("*").eq("id", id).maybeSingle();
       if (error) throw error;
       return data;
@@ -71,6 +75,7 @@ export const applicationForScholarshipQuery = (scholarshipId: string) =>
   queryOptions({
     queryKey: ["application-for", scholarshipId],
     queryFn: async () => {
+      if (!isUuid(scholarshipId)) return null;
       const { data, error } = await supabase
         .from("applications")
         .select("*, application_documents(*)")

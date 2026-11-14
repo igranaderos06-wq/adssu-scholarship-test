@@ -66,3 +66,29 @@ export function safeFileName(name: string) {
     .slice(0, 60);
   return `${base || "document"}.${ext}`;
 }
+
+export function isDeadlinePassed(deadline: string, today: string) {
+  return deadline < today;
+}
+
+/**
+ * Reasons a student cannot submit yet. Empty list = ready to submit.
+ * Rules: must be eligible, deadline not passed, every required document uploaded,
+ * and details confirmed.
+ */
+export function submitBlockers(input: {
+  eligible: boolean;
+  deadline: string;
+  today: string;
+  requiredDocuments: string[];
+  uploadedRequirements: string[];
+  confirmed: boolean;
+}): string[] {
+  const reasons: string[] = [];
+  if (!input.eligible) reasons.push("You are not eligible for this scholarship based on your profile.");
+  if (isDeadlinePassed(input.deadline, input.today)) reasons.push("The application deadline has passed.");
+  const missing = input.requiredDocuments.filter((d) => !input.uploadedRequirements.includes(d));
+  if (missing.length > 0) reasons.push(`Upload all required documents (${missing.length} missing).`);
+  if (!input.confirmed) reasons.push("Confirm that your details are correct.");
+  return reasons;
+}

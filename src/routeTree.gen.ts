@@ -14,7 +14,10 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedScholarshipsRouteImport } from './routes/_authenticated/scholarships'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedScholarshipsIndexRouteImport } from './routes/_authenticated/scholarships.index'
+import { Route as AuthenticatedScholarshipsIdIndexRouteImport } from './routes/_authenticated/scholarships.$id.index'
+import { Route as AuthenticatedScholarshipsIdApplyRouteImport } from './routes/_authenticated/scholarships.$id.apply'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,10 +43,27 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedScholarshipsRoute =
-  AuthenticatedScholarshipsRouteImport.update({
-    id: '/scholarships',
-    path: '/scholarships',
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedScholarshipsIndexRoute =
+  AuthenticatedScholarshipsIndexRouteImport.update({
+    id: '/scholarships/',
+    path: '/scholarships/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedScholarshipsIdIndexRoute =
+  AuthenticatedScholarshipsIdIndexRouteImport.update({
+    id: '/scholarships/$id/',
+    path: '/scholarships/$id/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedScholarshipsIdApplyRoute =
+  AuthenticatedScholarshipsIdApplyRouteImport.update({
+    id: '/scholarships/$id/apply',
+    path: '/scholarships/$id/apply',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
@@ -52,14 +72,20 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/scholarships': typeof AuthenticatedScholarshipsRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/scholarships/': typeof AuthenticatedScholarshipsIndexRoute
+  '/scholarships/$id/apply': typeof AuthenticatedScholarshipsIdApplyRoute
+  '/scholarships/$id/': typeof AuthenticatedScholarshipsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/scholarships': typeof AuthenticatedScholarshipsRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/scholarships': typeof AuthenticatedScholarshipsIndexRoute
+  '/scholarships/$id/apply': typeof AuthenticatedScholarshipsIdApplyRoute
+  '/scholarships/$id': typeof AuthenticatedScholarshipsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -68,13 +94,32 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/_authenticated/scholarships': typeof AuthenticatedScholarshipsRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/scholarships/': typeof AuthenticatedScholarshipsIndexRoute
+  '/_authenticated/scholarships/$id/apply': typeof AuthenticatedScholarshipsIdApplyRoute
+  '/_authenticated/scholarships/$id/': typeof AuthenticatedScholarshipsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/admin' | '/dashboard' | '/scholarships'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/dashboard'
+    | '/profile'
+    | '/scholarships/'
+    | '/scholarships/$id/apply'
+    | '/scholarships/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/admin' | '/dashboard' | '/scholarships'
+  to:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/dashboard'
+    | '/profile'
+    | '/scholarships'
+    | '/scholarships/$id/apply'
+    | '/scholarships/$id'
   id:
     | '__root__'
     | '/'
@@ -82,7 +127,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
-    | '/_authenticated/scholarships'
+    | '/_authenticated/profile'
+    | '/_authenticated/scholarships/'
+    | '/_authenticated/scholarships/$id/apply'
+    | '/_authenticated/scholarships/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,11 +176,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/scholarships': {
-      id: '/_authenticated/scholarships'
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/scholarships/': {
+      id: '/_authenticated/scholarships/'
       path: '/scholarships'
-      fullPath: '/scholarships'
-      preLoaderRoute: typeof AuthenticatedScholarshipsRouteImport
+      fullPath: '/scholarships/'
+      preLoaderRoute: typeof AuthenticatedScholarshipsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/scholarships/$id/': {
+      id: '/_authenticated/scholarships/$id/'
+      path: '/scholarships/$id'
+      fullPath: '/scholarships/$id/'
+      preLoaderRoute: typeof AuthenticatedScholarshipsIdIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/scholarships/$id/apply': {
+      id: '/_authenticated/scholarships/$id/apply'
+      path: '/scholarships/$id/apply'
+      fullPath: '/scholarships/$id/apply'
+      preLoaderRoute: typeof AuthenticatedScholarshipsIdApplyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }
@@ -141,13 +210,19 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-  AuthenticatedScholarshipsRoute: typeof AuthenticatedScholarshipsRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedScholarshipsIndexRoute: typeof AuthenticatedScholarshipsIndexRoute
+  AuthenticatedScholarshipsIdApplyRoute: typeof AuthenticatedScholarshipsIdApplyRoute
+  AuthenticatedScholarshipsIdIndexRoute: typeof AuthenticatedScholarshipsIdIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-  AuthenticatedScholarshipsRoute: AuthenticatedScholarshipsRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedScholarshipsIndexRoute: AuthenticatedScholarshipsIndexRoute,
+  AuthenticatedScholarshipsIdApplyRoute: AuthenticatedScholarshipsIdApplyRoute,
+  AuthenticatedScholarshipsIdIndexRoute: AuthenticatedScholarshipsIdIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

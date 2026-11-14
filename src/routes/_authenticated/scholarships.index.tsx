@@ -7,12 +7,12 @@ import { AppShell } from "@/components/app-shell";
 import { ScholarshipCard } from "@/components/eligibility-card";
 import { Input } from "@/components/ui/input";
 import { CATEGORIES } from "@/lib/constants";
-import { evaluateEligibility, STATUS_ORDER, type EligibilityStatus } from "@/lib/eligibility";
+import { matchScholarship, STATUS_ORDER, type EligibilityStatus } from "@/lib/eligibility";
 import { profileCompletion } from "@/lib/profile";
 import { currentUserQuery, requireStudent, scholarshipsQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/scholarships")({
+export const Route = createFileRoute("/_authenticated/scholarships/")({
   beforeLoad: ({ context }) => requireStudent(context.queryClient),
   loader: ({ context }) => context.queryClient.ensureQueryData(scholarshipsQuery),
   head: () => ({
@@ -45,7 +45,7 @@ function ScholarshipsPage() {
   const items = useMemo(() => {
     const term = q.trim().toLowerCase();
     return scholarships
-      .map((s) => ({ s, result: evaluateEligibility(profile ? { ...profile, gwa: profile.gwa == null ? null : Number(profile.gwa) } : null, { ...s, min_gwa: s.min_gwa == null ? null : Number(s.min_gwa) }) }))
+      .map((s) => ({ s, result: matchScholarship(profile, s) }))
       .filter(({ s, result }) =>
         (status === "all" || result.status === status) &&
         (category === "any" || s.required_categories.includes(category)) &&
