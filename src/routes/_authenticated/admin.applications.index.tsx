@@ -18,11 +18,12 @@ type ReviewSearch = { scholarship?: string; status?: ApplicationStatus; q?: stri
 export const Route = createFileRoute("/_authenticated/admin/applications/")({
   validateSearch: (search: Record<string, unknown>): ReviewSearch => {
     const out: ReviewSearch = {};
-    if (typeof search.scholarship === "string" && isUuid(search.scholarship)) out.scholarship = search.scholarship;
-    if (typeof search.status === "string" && (REVIEWABLE_LIST_STATUSES as string[]).includes(search.status)) {
-      out.status = search.status as ApplicationStatus;
+    const { scholarship, status, q } = search;
+    if (typeof scholarship === "string" && isUuid(scholarship)) out.scholarship = scholarship;
+    if (typeof status === "string" && (REVIEWABLE_LIST_STATUSES as string[]).includes(status)) {
+      out.status = status as ApplicationStatus;
     }
-    if (typeof search.q === "string" && search.q.trim()) out.q = search.q.slice(0, 100);
+    if (typeof q === "string" && q.trim()) out.q = q.slice(0, 100);
     return out;
   },
   loader: ({ context }) => {
@@ -50,7 +51,7 @@ function ReviewListPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
 
-  const setSearch = (patch: Partial<ReviewSearch>) =>
+  const setSearch = (patch: { [K in keyof ReviewSearch]?: ReviewSearch[K] | undefined }) =>
     navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true });
 
   const filtered = useMemo(() => {
