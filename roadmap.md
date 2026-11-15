@@ -1,22 +1,24 @@
 # ADSSU Scholarship Match — Roadmap
 
-## Phase 1 (in progress)
-- [ ] Design system (deep green / gold / white)
-- [ ] Landing page
-- [ ] Login & sign up (student ID, full name, Data Privacy Act consent)
-- [ ] Student profile page
-- [ ] Scholarship list with eligibility badges, filters, search
-- [ ] Student dashboard (basic)
-- [ ] Sample admin account
+## Phase 1 (done)
+- [x] Design system (deep green / gold / white)
+- [x] Landing page
+- [x] Login & sign up (student ID, full name, Data Privacy Act consent)
+- [x] Student profile page
+- [x] Scholarship list with eligibility badges, filters, search
+- [x] Student dashboard (basic)
+- [x] Sample admin account
+- [x] Brand logo (gold ADSSU emblem) in header, sidebar, and browser tab icon
 
-## Phase 2 (requested)
-- [ ] Scholarship details page (Apply enabled only if eligible)
-- [ ] Application form: confirm details, upload docs (PDF/JPG/PNG, max 5MB), Save draft / Submit
-- [ ] Private document storage (owner + admins only)
-- [ ] My Applications with status badges + status timeline
+## Phase 2 (done)
+- [x] Scholarship details page (Apply enabled only if eligible)
+- [x] Application form: confirm details, upload docs (PDF/JPG/PNG, max 5MB), Save draft / Submit
+- [x] Private document storage (owner + admins only)
+- [x] My Applications with status badges + status timeline
 
 ## Later
-- [ ] Notifications page
-- [ ] Admin dashboard with chart
-- [ ] Manage scholarships (CRUD)
-- [ ] Applications review (approve / reject / request revision)
+- [ ] Dashboard: "my applications" summary card
+- [ ] Notifications page (status changes, deadline reminders)
+- [ ] Admin dashboard with chart of applicants per scholarship
+- [ ] Manage scholarships (add / edit / delete with eligibility rules)
+- [ ] Applications review (view docs, approve / reject / request revision)
