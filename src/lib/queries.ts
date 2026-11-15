@@ -100,3 +100,67 @@ export async function requireAdmin(queryClient: QueryClient) {
   if (!me.isAdmin) throw redirect({ to: "/dashboard" });
   return me;
 }
+
+export type ProfileRow = Tables<"profiles">;
+
+async function profilesById(ids: string[]) {
+  const unique = [...new Set(ids)];
+  if (unique.length === 0) return new Map<string, ProfileRow>();
+  const { data, error } = await supabase.from("profiles").select("*").in("id", unique);
+  if (error) throw error;
+  return new Map((data ?? []).map((p) => [p.id, p]));
+}
+
+/** Admin: every non-draft application with its scholarship and student profile. */
+export const adminApplicationsQuery = queryOptions({
+  queryKey: ["admin-applications"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("applications")
+      .select("*, scholarships(id, name, provider, deadline), application_documents(id)")
+      .neq("status", "draft")
+      .order("submitted_at", { ascending: false, nullsFirst: false });
+    if (error) throw error;
+    const profiles = await profilesById((data ?? []).map((a) => a.user_id));
+    return (data ?? []).map((a) => ({ ...a, profile: profiles.get(a.user_id) ?? null }));
+  },
+});
+
+/** Admin: one application with documents, history, scholarship rules and student profile. */
+export const adminApplicationQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["admin-application", id],
+    queryFn: async () => {
+      if (!isUuid(id)) return null;
+      const { data, error } = await supabase
+        .from("applications")
+        .select("*, scholarships(*), application_documents(*), application_status_history(*)")
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) return null;
+      const profiles = await profilesById([data.user_id]);
+      const { count, error: countError } = await supabase
+        .from("applications")
+        .select("id", { count: "exact", head: true })
+        .eq("scholarship_id", data.scholarship_id)
+        .eq("status", "approved");
+      if (countError) throw countError;
+      return { ...data, profile: profiles.get(data.user_id) ?? null, approvedCount: count ?? 0 };
+    },
+  });
+
+/** Short-lived signed links so admins can preview private documents. */
+export const documentUrlsQuery = (applicationId: string, paths: string[]) =>
+  queryOptions({
+    queryKey: ["document-urls", applicationId, paths],
+    staleTime: 8 * 60 * 1000,
+    queryFn: async () => {
+      if (paths.length === 0) return {} as Record<string, string>;
+      const { data, error } = await supabase.storage.from("application-documents").createSignedUrls(paths, 600);
+      if (error) throw error;
+      const out: Record<string, string> = {};
+      for (const row of data ?? []) if (row.path && row.signedUrl) out[row.path] = row.signedUrl;
+      return out;
+    },
+  });

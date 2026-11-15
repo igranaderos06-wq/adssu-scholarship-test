@@ -22,6 +22,13 @@
       "when": 1794541348891,
       "tag": "0002_is_eligible_self_only",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794751304811,
+      "tag": "0003_admin_review_rules",
+      "breakpoints": true
     }
   ]
 }
