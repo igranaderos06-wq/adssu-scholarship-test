@@ -13,7 +13,7 @@ import { formatDate } from "@/lib/constants";
 import { adminApplicationsQuery, isUuid, scholarshipsQuery } from "@/lib/queries";
 import { REVIEWABLE_LIST_STATUSES } from "@/lib/review";
 
-type ReviewSearch = { scholarship?: string; status?: ApplicationStatus; q?: string };
+type ReviewSearch = { scholarship?: string | undefined; status?: ApplicationStatus | undefined; q?: string | undefined };
 
 export const Route = createFileRoute("/_authenticated/admin/applications/")({
   validateSearch: (search: Record<string, unknown>): ReviewSearch => {

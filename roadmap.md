@@ -21,4 +21,4 @@
 - [ ] Notifications page (status changes, deadline reminders)
 - [ ] Admin dashboard with chart of applicants per scholarship
 - [ ] Manage scholarships (add / edit / delete with eligibility rules)
-- [ ] Applications review: finish filters, navigation, document previews, and verify saved decisions as an administrator
+- [x] Applications review: filters, administrator navigation, private document previews, and approve / reject / request revision with remarks; verified saved decisions on desktop and mobile
