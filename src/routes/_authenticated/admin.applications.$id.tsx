@@ -295,6 +295,7 @@ function DecisionPanel({
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["admin-application", applicationId] }),
         queryClient.invalidateQueries({ queryKey: ["admin-applications"] }),
+        queryClient.invalidateQueries({ queryKey: ["admin-application-stats"] }),
       ]);
     },
     onError: (e: Error) => setError(e.message || "Could not save this decision."),

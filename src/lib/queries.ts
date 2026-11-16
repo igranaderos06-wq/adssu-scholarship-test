@@ -126,6 +126,16 @@ export const adminApplicationsQuery = queryOptions({
   },
 });
 
+/** Lightweight administrator statistics; drafts are filtered by the summary helper. */
+export const adminApplicationStatsQuery = queryOptions({
+  queryKey: ["admin-application-stats"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("applications").select("user_id, scholarship_id, status");
+    if (error) throw error;
+    return data ?? [];
+  },
+});
+
 /** Admin: one application with documents, history, scholarship rules and student profile. */
 export const adminApplicationQuery = (id: string) =>
   queryOptions({

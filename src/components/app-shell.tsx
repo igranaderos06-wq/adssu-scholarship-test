@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { currentUserQuery } from "@/lib/queries";
 
-type NavItem = { to: "/dashboard" | "/scholarships" | "/applications" | "/profile" | "/admin" | "/admin/applications"; label: string; icon: LucideIcon };
+type NavItem = { to: "/dashboard" | "/scholarships" | "/applications" | "/profile" | "/admin" | "/admin/scholarships" | "/admin/applications"; label: string; icon: LucideIcon };
 
 const STUDENT_NAV: NavItem[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -27,6 +27,7 @@ const STUDENT_NAV: NavItem[] = [
 
 const ADMIN_NAV: NavItem[] = [
   { to: "/admin", label: "Overview", icon: ShieldCheck },
+  { to: "/admin/scholarships", label: "Scholarships", icon: GraduationCap },
   { to: "/admin/applications", label: "Applications", icon: FileText },
 ];
 

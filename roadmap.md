@@ -16,9 +16,12 @@
 - [x] Private document storage (owner + admins only)
 - [x] My Applications with status badges + status timeline
 
+## Current
+- [ ] Admin dashboard: applicant statistics and chart per scholarship
+- [ ] Manage scholarships: add / edit / delete with eligibility rules
+- [ ] Verify the administrator dashboard and scholarship CRUD flow
+
 ## Later
 - [ ] Dashboard: "my applications" summary card
 - [ ] Notifications page (status changes, deadline reminders)
-- [ ] Admin dashboard with chart of applicants per scholarship
-- [ ] Manage scholarships (add / edit / delete with eligibility rules)
 - [x] Applications review: filters, administrator navigation, private document previews, and approve / reject / request revision with remarks; verified saved decisions on desktop and mobile

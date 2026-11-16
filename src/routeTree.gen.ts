@@ -20,6 +20,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedScholarshipsIndexRouteImport } from './routes/_authenticated/scholarships.index'
 import { Route as AuthenticatedAdminApplicationsIndexRouteImport } from './routes/_authenticated/admin.applications.index'
 import { Route as AuthenticatedAdminApplicationsIdRouteImport } from './routes/_authenticated/admin.applications.$id'
+import { Route as AuthenticatedAdminScholarshipsIndexRouteImport } from './routes/_authenticated/admin.scholarships.index'
 import { Route as AuthenticatedScholarshipsIdIndexRouteImport } from './routes/_authenticated/scholarships.$id.index'
 import { Route as AuthenticatedScholarshipsIdApplyRouteImport } from './routes/_authenticated/scholarships.$id.apply'
 
@@ -81,6 +82,12 @@ const AuthenticatedAdminApplicationsIdRoute =
     path: '/applications/$id',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminScholarshipsIndexRoute =
+  AuthenticatedAdminScholarshipsIndexRouteImport.update({
+    id: '/scholarships/',
+    path: '/scholarships/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedScholarshipsIdIndexRoute =
   AuthenticatedScholarshipsIdIndexRouteImport.update({
     id: '/scholarships/$id/',
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/admin/applications/$id': typeof AuthenticatedAdminApplicationsIdRoute
   '/scholarships/$id/apply': typeof AuthenticatedScholarshipsIdApplyRoute
   '/admin/applications/': typeof AuthenticatedAdminApplicationsIndexRoute
+  '/admin/scholarships/': typeof AuthenticatedAdminScholarshipsIndexRoute
   '/scholarships/$id/': typeof AuthenticatedScholarshipsIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -119,6 +127,7 @@ export interface FileRoutesByTo {
   '/admin/applications/$id': typeof AuthenticatedAdminApplicationsIdRoute
   '/scholarships/$id/apply': typeof AuthenticatedScholarshipsIdApplyRoute
   '/admin/applications': typeof AuthenticatedAdminApplicationsIndexRoute
+  '/admin/scholarships': typeof AuthenticatedAdminScholarshipsIndexRoute
   '/scholarships/$id': typeof AuthenticatedScholarshipsIdIndexRoute
 }
 export interface FileRoutesById {
@@ -135,6 +144,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/applications/$id': typeof AuthenticatedAdminApplicationsIdRoute
   '/_authenticated/scholarships/$id/apply': typeof AuthenticatedScholarshipsIdApplyRoute
   '/_authenticated/admin/applications/': typeof AuthenticatedAdminApplicationsIndexRoute
+  '/_authenticated/admin/scholarships/': typeof AuthenticatedAdminScholarshipsIndexRoute
   '/_authenticated/scholarships/$id/': typeof AuthenticatedScholarshipsIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/admin/applications/$id'
     | '/scholarships/$id/apply'
     | '/admin/applications/'
+    | '/admin/scholarships/'
     | '/scholarships/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/admin/applications/$id'
     | '/scholarships/$id/apply'
     | '/admin/applications'
+    | '/admin/scholarships'
     | '/scholarships/$id'
   id:
     | '__root__'
@@ -179,6 +191,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/applications/$id'
     | '/_authenticated/scholarships/$id/apply'
     | '/_authenticated/admin/applications/'
+    | '/_authenticated/admin/scholarships/'
     | '/_authenticated/scholarships/$id/'
   fileRoutesById: FileRoutesById
 }
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminApplicationsIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/scholarships/': {
+      id: '/_authenticated/admin/scholarships/'
+      path: '/scholarships'
+      fullPath: '/admin/scholarships/'
+      preLoaderRoute: typeof AuthenticatedAdminScholarshipsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/scholarships/$id/': {
       id: '/_authenticated/scholarships/$id/'
       path: '/scholarships/$id'
@@ -288,6 +308,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminApplicationsIdRoute: typeof AuthenticatedAdminApplicationsIdRoute
   AuthenticatedAdminApplicationsIndexRoute: typeof AuthenticatedAdminApplicationsIndexRoute
+  AuthenticatedAdminScholarshipsIndexRoute: typeof AuthenticatedAdminScholarshipsIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
@@ -295,6 +316,8 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminApplicationsIdRoute: AuthenticatedAdminApplicationsIdRoute,
   AuthenticatedAdminApplicationsIndexRoute:
     AuthenticatedAdminApplicationsIndexRoute,
+  AuthenticatedAdminScholarshipsIndexRoute:
+    AuthenticatedAdminScholarshipsIndexRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
