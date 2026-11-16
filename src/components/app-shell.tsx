@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { currentUserQuery } from "@/lib/queries";
 
-type NavItem = { to: "/dashboard" | "/scholarships" | "/applications" | "/profile" | "/admin"; label: string; icon: LucideIcon };
+type NavItem = { to: "/dashboard" | "/scholarships" | "/applications" | "/profile" | "/admin" | "/admin/applications"; label: string; icon: LucideIcon };
 
 const STUDENT_NAV: NavItem[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -25,7 +25,10 @@ const STUDENT_NAV: NavItem[] = [
   { to: "/profile", label: "Profile", icon: UserRound },
 ];
 
-const ADMIN_NAV: NavItem[] = [{ to: "/admin", label: "Overview", icon: ShieldCheck }];
+const ADMIN_NAV: NavItem[] = [
+  { to: "/admin", label: "Overview", icon: ShieldCheck },
+  { to: "/admin/applications", label: "Applications", icon: FileText },
+];
 
 export function AppShell({
   title,
@@ -71,6 +74,7 @@ export function AppShell({
             <Link
               key={item.to}
               to={item.to}
+              activeOptions={{ exact: item.to === "/admin" }}
               className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground [&_svg]:text-sidebar-primary" }}
             >
@@ -91,12 +95,12 @@ export function AppShell({
               </p>
             </div>
           </div>
-          <button
+          <Button variant="ghost"
             onClick={signOut}
             className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-sidebar-border py-1.5 text-xs font-medium text-sidebar-foreground/90 transition-colors hover:bg-sidebar hover:text-sidebar-accent-foreground"
           >
             <LogOut className="size-3.5" /> Sign out
-          </button>
+          </Button>
         </div>
       </aside>
 
@@ -132,6 +136,7 @@ export function AppShell({
               <Link
                 key={item.to}
                 to={item.to}
+                activeOptions={{ exact: item.to === "/admin" }}
                 className="flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground"
                 activeProps={{ className: "text-primary [&_span]:bg-primary-soft" }}
               >

@@ -26,10 +26,10 @@ export const Route = createFileRoute("/_authenticated/admin/applications/")({
     if (typeof q === "string" && q.trim()) out.q = q.slice(0, 100);
     return out;
   },
-  loader: ({ context }) => {
-    context.queryClient.ensureQueryData(adminApplicationsQuery);
-    context.queryClient.ensureQueryData(scholarshipsQuery);
-  },
+  loader: ({ context }) => Promise.all([
+    context.queryClient.ensureQueryData(adminApplicationsQuery),
+    context.queryClient.ensureQueryData(scholarshipsQuery),
+  ]),
   head: () => ({
     meta: [
       { title: "Review applications — ADSSU Scholarship Match" },
@@ -52,7 +52,7 @@ function ReviewListPage() {
   const navigate = useNavigate({ from: Route.fullPath });
 
   const setSearch = (patch: { [K in keyof ReviewSearch]?: ReviewSearch[K] | undefined }) =>
-    navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true });
+    navigate({ to: "/admin/applications", search: { ...search, ...patch }, replace: true });
 
   const filtered = useMemo(() => {
     const q = search.q?.toLowerCase().trim() ?? "";
