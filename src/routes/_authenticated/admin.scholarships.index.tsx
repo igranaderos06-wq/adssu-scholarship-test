@@ -39,7 +39,7 @@ function ManageScholarshipsError({ error, reset }: ErrorComponentProps) {
   return (
     <div role="alert" className="mx-auto max-w-md p-10 text-center">
       <p className="font-semibold text-primary-deep">Scholarships could not be loaded.</p>
-      <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{error instanceof Error ? error.message : "Please try again."}</p>
       <Button className="mt-4" onClick={() => { reset(); void router.invalidate(); }}>Try again</Button>
     </div>
   );
