@@ -9,6 +9,7 @@ export type Scholarship = Tables<"scholarships">;
 export type Application = Tables<"applications">;
 export type ApplicationDocument = Tables<"application_documents">;
 export type StatusHistory = Tables<"application_status_history">;
+export type NotificationRow = Tables<"notifications">;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (v: string) => UUID_RE.test(v);
@@ -174,3 +175,19 @@ export const documentUrlsQuery = (applicationId: string, paths: string[]) =>
       return out;
     },
   });
+
+/** Student notifications. Creates any due deadline reminders first, then lists the newest 100. */
+export const notificationsQuery = queryOptions({
+  queryKey: ["notifications"],
+  queryFn: async () => {
+    const sync = await supabase.rpc("sync_deadline_reminders");
+    if (sync.error) console.warn("Could not refresh deadline reminders", sync.error.message);
+    const { data, error } = await supabase
+      .from("notifications")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) throw error;
+    return data ?? [];
+  },
+});

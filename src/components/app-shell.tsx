@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import {
+  Bell,
   FileText,
   GraduationCap,
   LayoutDashboard,
@@ -9,19 +10,28 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { toast } from "sonner";
 
 import { BrandMark, PrototypeNote } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { currentUserQuery } from "@/lib/queries";
+import { badgeCount, unreadCount } from "@/lib/notifications";
+import { currentUserQuery, notificationsQuery } from "@/lib/queries";
 
-type NavItem = { to: "/dashboard" | "/scholarships" | "/applications" | "/profile" | "/admin" | "/admin/scholarships" | "/admin/applications"; label: string; icon: LucideIcon };
+type NavItem = {
+  to: "/dashboard" | "/scholarships" | "/applications" | "/notifications" | "/profile" | "/admin" | "/admin/scholarships" | "/admin/applications";
+  label: string;
+  icon: LucideIcon;
+  /** Hidden from the mobile bottom bar (reachable from the top bar instead). */
+  desktopOnly?: boolean;
+};
 
 const STUDENT_NAV: NavItem[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/scholarships", label: "Scholarships", icon: GraduationCap },
   { to: "/applications", label: "Applications", icon: FileText },
+  { to: "/notifications", label: "Notifications", icon: Bell, desktopOnly: true },
   { to: "/profile", label: "Profile", icon: UserRound },
 ];
 
@@ -45,7 +55,31 @@ export function AppShell({
   const { data: me } = useSuspenseQuery(currentUserQuery);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const isStudent = !!me && !me.isAdmin;
   const nav = me?.isAdmin ? ADMIN_NAV : STUDENT_NAV;
+  const { data: notifications } = useQuery({ ...notificationsQuery, enabled: isStudent });
+  const unread = isStudent ? unreadCount(notifications ?? []) : 0;
+  const userId = me?.user.id;
+
+  // Live updates: refresh the bell when a new notification arrives for this student.
+  useEffect(() => {
+    if (!isStudent || !userId) return;
+    const channel = supabase
+      .channel(`notifications-${userId}-${Math.random().toString(36).slice(2)}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${userId}` },
+        (payload) => {
+          void queryClient.invalidateQueries({ queryKey: notificationsQuery.queryKey });
+          const row = payload.new as { kind?: string; title?: string };
+          if (row.kind === "status_change" && row.title) toast.info(row.title);
+        },
+      )
+      .subscribe();
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [isStudent, userId, queryClient]);
   const name = me?.profile?.full_name || me?.user.email || "Student";
   const initials = name
     .split(" ")
@@ -80,13 +114,18 @@ export function AppShell({
               activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground [&_svg]:text-sidebar-primary" }}
             >
               <item.icon className="size-[18px]" />
-              {item.label}
+              <span className="flex-1">{item.label}</span>
+              {item.to === "/notifications" && unread > 0 && (
+                <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-gold-foreground" aria-label={`${unread} unread`}>
+                  {badgeCount(unread)}
+                </span>
+              )}
             </Link>
           ))}
         </nav>
         <div className="m-3 rounded-2xl bg-sidebar-accent p-3">
           <div className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-full bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
               {initials || "S"}
             </span>
             <div className="min-w-0 flex-1">
@@ -111,15 +150,29 @@ export function AppShell({
           <Link to="/">
             <BrandMark />
           </Link>
-          <Button variant="ghost" size="icon" onClick={signOut} aria-label="Sign out">
-            <LogOut />
-          </Button>
+          <div className="flex shrink-0 items-center gap-1">
+            {isStudent && (
+              <Button asChild variant="ghost" size="icon" className="relative">
+                <Link to="/notifications" aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}>
+                  <Bell />
+                  {unread > 0 && (
+                    <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold leading-4 text-gold-foreground">
+                      {badgeCount(unread)}
+                    </span>
+                  )}
+                </Link>
+              </Button>
+            )}
+            <Button variant="ghost" size="icon" onClick={signOut} aria-label="Sign out">
+              <LogOut />
+            </Button>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-10">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold text-primary-deep sm:text-3xl">{title}</h1>
+            <div className="min-w-0">
+              <h1 className="break-words text-2xl font-semibold text-primary-deep sm:text-3xl">{title}</h1>
               {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
             </div>
             {actions}
@@ -133,7 +186,7 @@ export function AppShell({
         {/* Mobile bottom nav */}
         <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-md justify-around">
-            {nav.map((item) => (
+            {nav.filter((item) => !item.desktopOnly).map((item) => (
               <Link
                 key={item.to}
                 to={item.to}

@@ -49,12 +49,12 @@ function ApplicationsPage() {
               <article key={a.id} className="card-surface flex flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="text-lg font-semibold text-primary-deep">{a.scholarships?.name ?? "Scholarship"}</h2>
+                    <h2 className="break-words text-lg font-semibold text-primary-deep">{a.scholarships?.name ?? "Scholarship"}</h2>
                     <p className="text-xs text-muted-foreground">
                       {a.scholarships?.provider} · Deadline {a.scholarships ? formatDate(a.scholarships.deadline) : "—"}
                     </p>
                   </div>
-                  <Badge variant={APPLICATION_STATUS_BADGE[a.status]}>{APPLICATION_STATUS_LABEL[a.status]}</Badge>
+                  <Badge variant={APPLICATION_STATUS_BADGE[a.status]} className="shrink-0">{APPLICATION_STATUS_LABEL[a.status]}</Badge>
                 </div>
                 <p className="mt-3 text-sm text-muted-foreground">{APPLICATION_STATUS_HINT[a.status]}</p>
                 {a.admin_remarks && (

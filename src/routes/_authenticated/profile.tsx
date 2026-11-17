@@ -6,11 +6,11 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { AppShell } from "@/components/app-shell";
+import { ProfileProgress } from "@/components/profile-progress";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES, COLLEGES, INCOME_BRACKETS, RESIDENCY_OPTIONS, YEAR_LEVELS, yearLabel } from "@/lib/constants";
 import { profileCompletion, type Profile } from "@/lib/profile";
@@ -90,7 +90,9 @@ function ProfilePage() {
   const [form, setForm] = useState<FormState>(() => toForm(profile));
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [saving, setSaving] = useState(false);
-  const completion = profileCompletion(profile);
+  // Live: updates as the student fills in the form, before saving.
+  const completion = profileCompletion({ ...form, student_id: profile?.student_id ?? null });
+  const savedPercent = profileCompletion(profile).percent;
   const courses = COLLEGES.find((c) => c.name === form.college)?.courses ?? [];
 
   function set<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -139,7 +141,7 @@ function ProfilePage() {
 
   return (
     <AppShell title="My profile" subtitle="Scholarships are matched using these details.">
-      <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <form onSubmit={onSubmit} className="card-surface space-y-6 p-5 sm:p-6" noValidate>
           <section className="grid gap-4 sm:grid-cols-2">
             <Field label="Full name" error={errors.full_name}>
@@ -206,6 +208,10 @@ function ProfilePage() {
             </div>
           </section>
 
+          <p className="rounded-xl bg-muted p-3 text-xs text-muted-foreground lg:hidden">
+            Your information is used only to match you with scholarships, in line with the Data Privacy Act of 2012 (RA 10173).
+          </p>
+
           <div className="flex justify-end border-t pt-4">
             <Button type="submit" disabled={saving} className="w-full sm:w-auto">
               {saving ? <Loader2 className="animate-spin" /> : <Save />} Save profile
@@ -213,16 +219,12 @@ function ProfilePage() {
           </div>
         </form>
 
-        <aside className="card-surface h-fit p-5">
-          <p className="text-sm font-medium text-muted-foreground">Profile completion</p>
-          <p className="mt-1 font-display text-3xl font-semibold text-primary-deep">{completion.percent}%</p>
-          <Progress value={completion.percent} className="mt-3 h-2" />
-          {completion.missing.length > 0 ? (
-            <p className="mt-3 text-xs text-muted-foreground">Still missing: {completion.missing.join(", ")}</p>
-          ) : (
-            <p className="mt-3 text-xs text-success">Your profile is complete.</p>
+        <aside className="order-first space-y-3 lg:sticky lg:top-10 lg:order-none lg:h-fit">
+          <ProfileProgress completion={completion} showLink={false} />
+          {completion.percent !== savedPercent && (
+            <p className="rounded-xl bg-gold-soft p-3 text-xs text-gold-foreground">Save your profile to update your scholarship matches.</p>
           )}
-          <p className="mt-4 rounded-xl bg-muted p-3 text-xs text-muted-foreground">
+          <p className="hidden rounded-xl bg-muted p-3 text-xs text-muted-foreground lg:block">
             Your information is used only to match you with scholarships, in line with the Data Privacy Act of 2012 (RA 10173).
           </p>
         </aside>

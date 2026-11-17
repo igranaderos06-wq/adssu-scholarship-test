@@ -137,6 +137,63 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          application_id: string | null
+          body: string | null
+          created_at: string
+          dedupe_key: string | null
+          id: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          read_at: string | null
+          scholarship_id: string | null
+          status: Database["public"]["Enums"]["application_status"] | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          application_id?: string | null
+          body?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          read_at?: string | null
+          scholarship_id?: string | null
+          status?: Database["public"]["Enums"]["application_status"] | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          application_id?: string | null
+          body?: string | null
+          created_at?: string
+          dedupe_key?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["notification_kind"]
+          read_at?: string | null
+          scholarship_id?: string | null
+          status?: Database["public"]["Enums"]["application_status"] | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_scholarship_id_fkey"
+            columns: ["scholarship_id"]
+            isOneToOne: false
+            referencedRelation: "scholarships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           college: string | null
@@ -288,6 +345,7 @@ export type Database = {
         Args: { _scholarship_id: string; _user_id: string }
         Returns: boolean
       }
+      sync_deadline_reminders: { Args: never; Returns: number }
     }
     Enums: {
       app_role: "admin" | "student"
@@ -298,6 +356,7 @@ export type Database = {
         | "needs_revision"
         | "approved"
         | "rejected"
+      notification_kind: "status_change" | "deadline_reminder"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -434,6 +493,7 @@ export const Constants = {
         "approved",
         "rejected",
       ],
+      notification_kind: ["status_change", "deadline_reminder"],
     },
   },
 } as const

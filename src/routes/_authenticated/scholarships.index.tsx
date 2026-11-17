@@ -1,10 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { AppShell } from "@/components/app-shell";
 import { ScholarshipCard } from "@/components/eligibility-card";
+import { ProfileProgress } from "@/components/profile-progress";
 import { Input } from "@/components/ui/input";
 import { CATEGORIES } from "@/lib/constants";
 import { matchScholarship, STATUS_ORDER, type EligibilityStatus } from "@/lib/eligibility";
@@ -57,9 +58,7 @@ function ScholarshipsPage() {
   return (
     <AppShell title="Scholarships" subtitle="Each scholarship is checked against your profile.">
       {completion.percent < 100 && (
-        <div className="mb-5 rounded-2xl border border-warning/40 bg-warning-soft p-4 text-sm text-warning-foreground">
-          Your profile is {completion.percent}% complete. <Link to="/profile" className="font-semibold underline">Complete it</Link> for accurate matching.
-        </div>
+        <ProfileProgress completion={completion} variant="banner" className="mb-5" />
       )}
       <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
@@ -71,9 +70,9 @@ function ScholarshipsPage() {
           {CATEGORIES.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
         </select>
       </div>
-      <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
+      <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
         {FILTERS.map((f) => (
-          <button key={f.value} onClick={() => setStatus(f.value)} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors", status === f.value ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-secondary")}>
+          <button key={f.value} type="button" aria-pressed={status === f.value} onClick={() => setStatus(f.value)} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors", status === f.value ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-secondary")}>
             {f.label}
           </button>
         ))}
