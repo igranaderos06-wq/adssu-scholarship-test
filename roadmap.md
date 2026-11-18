@@ -22,6 +22,8 @@
 - [ ] Verify the administrator dashboard and scholarship CRUD flow
 
 ## Later
-- [ ] Dashboard: "my applications" summary card
-- [ ] Notifications page (status changes, deadline reminders)
+- [x] Dashboard: "my applications" summary card
+- [x] Notifications page (status changes, deadline reminders) with unread bell; verified on phone as a student
+- [x] Profile completion progress bar (dashboard, profile, scholarships)
+- [x] Students blocked from admin pages (verified + automated checks)
 - [x] Applications review: filters, administrator navigation, private document previews, and approve / reject / request revision with remarks; verified saved decisions on desktop and mobile
