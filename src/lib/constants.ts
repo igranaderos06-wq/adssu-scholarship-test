@@ -2,23 +2,59 @@
 export const COLLEGES: { name: string; courses: string[] }[] = [
   {
     name: "College of Agriculture and Agri-Industries",
-    courses: ["BS Agriculture", "BS Agricultural and Biosystems Engineering", "BS Forestry"],
+    courses: [
+      "BS Agriculture",
+      "BS Agricultural and Biosystems Engineering",
+      "BS Agri-business",
+      "BS Animal Science",
+      "BS Forestry",
+      "BS Environmental Science",
+    ],
   },
   {
     name: "College of Engineering and Information Technology",
-    courses: ["BS Civil Engineering", "BS Information Technology", "BS Computer Science"],
+    courses: [
+      "BS Civil Engineering",
+      "BS Computer Engineering",
+      "BS Electrical Engineering",
+      "BS Information Technology",
+      "BS Computer Science",
+      "BS Information Systems",
+    ],
   },
   {
     name: "College of Teacher Education",
-    courses: ["Bachelor of Elementary Education", "Bachelor of Secondary Education"],
+    courses: [
+      "Bachelor of Elementary Education",
+      "Bachelor of Secondary Education",
+      "Bachelor of Early Childhood Education",
+      "Bachelor of Physical Education",
+    ],
   },
   {
     name: "College of Business and Management",
-    courses: ["BS Business Administration", "BS Hospitality Management"],
+    courses: [
+      "BS Business Administration",
+      "BS Hospitality Management",
+      "BS Tourism Management",
+      "BS Entrepreneurship",
+      "BS Accountancy",
+    ],
   },
   {
     name: "College of Arts and Sciences",
-    courses: ["BS Biology", "BA English Language Studies", "BS Criminology"],
+    courses: [
+      "BS Biology",
+      "BS Psychology",
+      "BA English Language Studies",
+      "BA Communication",
+      "BS Criminology",
+      "BS Mathematics",
+    ],
+  },
+  {
+    name: "College of Nursing and Allied Health Sciences",
+    courses: ["BS Nursing", "BS Midwifery", "BS Medical Technology", "BS Pharmacy"],
   },
 ];
 
